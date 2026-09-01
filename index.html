@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html>
+<html lang="zh-Hant">
 <head>
-<title>Privacy Policy</title>
+<meta charset="utf-8">
+<title>隱私權政策 Privacy Policy</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
-/* 全局样式 */
 * {
     margin: 0;
     padding: 0;
@@ -12,15 +12,9 @@
 }
 
 body {
-    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Arial, sans-serif;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang TC', 'Noto Sans TC', Arial, sans-serif;
     line-height: 1.8;
     color: #333;
-    background-color: #f8f9fa;
-    padding: 20px;
-}
-
-/* 内容容器 */
-body {
     max-width: 1200px;
     margin: 0 auto;
     background-color: #fff;
@@ -28,11 +22,10 @@ body {
     box-shadow: 0 2px 10px rgba(0,0,0,0.1);
 }
 
-/* 标题样式 */
 h2 {
     color: #1a1a1a;
     font-size: 32px;
-    margin-bottom: 20px;
+    margin-bottom: 10px;
     padding-bottom: 15px;
     border-bottom: 3px solid #007bff;
 }
@@ -54,13 +47,10 @@ h4 {
     font-weight: 600;
 }
 
-/* 段落样式 */
 p {
     margin-bottom: 15px;
-    text-align: justify;
 }
 
-/* 列表样式 */
 ul {
     margin-bottom: 15px;
     padding-left: 30px;
@@ -70,13 +60,18 @@ li {
     margin-bottom: 8px;
 }
 
-/* 粗体文本 */
 strong {
     color: #2c3e50;
     font-weight: 600;
 }
 
-/* 链接样式 */
+code {
+    background-color: #f1f3f5;
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-size: 0.9em;
+}
+
 a {
     color: #007bff;
     text-decoration: none;
@@ -88,7 +83,12 @@ a:hover {
     text-decoration: underline;
 }
 
-/* 联系方式卡片 */
+.effective_date {
+    color: #6c757d;
+    font-size: 14px;
+    margin-bottom: 25px;
+}
+
 .privacy_contact_details {
     background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
     border-left: 5px solid #007bff;
@@ -107,7 +107,18 @@ a:hover {
     margin-bottom: 0;
 }
 
-/* 表格样式 */
+.highlight_box {
+    background-color: #fff8e1;
+    border-left: 5px solid #ffc107;
+    padding: 20px 25px;
+    margin: 25px 0;
+    border-radius: 5px;
+}
+
+.highlight_box ul {
+    margin-bottom: 0;
+}
+
 .table_wrap_overflow {
     overflow-x: auto;
     margin: 25px 0;
@@ -132,7 +143,6 @@ th {
     text-align: left;
     font-weight: 600;
     font-size: 14px;
-    text-transform: uppercase;
     letter-spacing: 0.5px;
 }
 
@@ -146,11 +156,6 @@ tr:nth-child(even) {
     background-color: #f8f9fa;
 }
 
-tr:hover {
-    background-color: #e9ecef;
-    transition: background-color 0.3s;
-}
-
 table ul {
     margin: 0;
     padding-left: 20px;
@@ -160,20 +165,48 @@ table li {
     margin-bottom: 6px;
 }
 
-/* 响应式设计 */
+/* 語言切換：純 CSS :target，不依賴 JavaScript。
+   App 內以 WebView 開啟，WebView 的 javaScriptEnabled 預設為 false，
+   靠 JS 切換會整個失效，所以用錨點 + :target 實作。 */
+.lang_switch {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-end;
+    margin-bottom: 20px;
+}
+
+.lang_switch a {
+    border: 1px solid #007bff;
+    border-radius: 20px;
+    padding: 6px 18px;
+    font-size: 14px;
+}
+
+.lang_switch a:hover {
+    background-color: #007bff;
+    color: #fff;
+    text-decoration: none;
+}
+
+#en_policy { display: none; }
+#zh_policy { display: block; }
+#en_policy:target { display: block; }
+#en_policy:target ~ #zh_policy { display: none; }
+#zh_policy:target { display: block; }
+
 @media screen and (max-width: 768px) {
     body {
         padding: 20px;
     }
-    
+
     h2 {
         font-size: 26px;
     }
-    
+
     h3 {
         font-size: 20px;
     }
-    
+
     th, td {
         padding: 10px;
         font-size: 13px;
@@ -181,206 +214,357 @@ table li {
 }
 </style>
 </head>
-        
+
 <body>
 
+<nav class="lang_switch">
+    <a href="#zh_policy">繁體中文</a>
+    <a href="#en_policy">English</a>
+</nav>
+
+<section id="en_policy" lang="en">
+
 <h2>Privacy Policy</h2>
-    <p>We respects your privacy and is committed to protecting your personal data. This privacy policy outlines the basis on which any personal data we collect from you, or that you provide to us, will be processed by us and will also tell you about your privacy rights and how the law protects you.</p>
-    <p>We provide products and/or services to both consumers which includes. This privacy policy relates to our processing of your personal data where you are our customer or are a prospective customer (whether as an individual/ consumer or as an authorised representative of a business) or are a third party who interacts with us (including by visiting our website).</p>
+<p class="effective_date">Last updated: 1 September 2026</p>
+
+<p>This app is a speed camera and road condition alert app for drivers in Taiwan. To do its job it needs to know where you are, so this policy explains in plain terms what location data we collect, why we need it, who we send it to, and what we deliberately do not collect.</p>
+
 <h3>1. Who we are</h3>
-    <p>lets.chitou@gmail.com is the data controller and is responsible for your personal data (collectively referred to as <strong>“we”</strong>, <strong>“us”</strong> or <strong>“our”</strong> in this privacy policy)</p>
-    <p> If you have any questions about this privacy policy, including any requests to exercise your legal rights, please contact us using the details set out below.</p>
-    
+<p>This app is developed and operated by an independent developer, contactable at the address below. We are the party responsible for the personal data described in this policy.</p>
+
 <article class="privacy_contact_details">
     <h4>Contact details</h4>
-    <p>Our full details are: </p>
     <ul>
         <li>Email address: <strong>lets.chitou@gmail.com</strong></li>
     </ul>
 </article>
-    
-<h4>Changes to the privacy policy and your duty to inform us of changes</h4>
-    <p>We may change this privacy policy from time to time. Any changes we make to this privacy policy in the future will be posted on this website.</p>
-    <p>It is important that the personal data we hold about you is accurate and current. Please keep us informed if your personal data changes during your relationship with us.</p>
-    
-<h3>2. The data we collect about you</h3>
-    <p>Personal data, or personal information, means any information about an individual from which that person can be identified. It does not include data where the identity has been removed (anonymous data).</p>
-    <p>We may collect, use, store and transfer different kinds of personal data about you depending on the nature of products and/or services we are providing and what we are contracted to do for you or the business on whose behalf you are acting. We have grouped together the types of personal data as follows:</p>
-    <ul>
-        <li><strong>Usage Data</strong> includes information about how you use our products and/or services. </li>
-    </ul>
-    <p>We also collect, use and share <strong>Aggregated Data</strong> such as statistical or demographic data for any purpose. Aggregated Data may be derived from your personal data but is not considered personal data in law as this data does <strong>not</strong> directly or indirectly reveal your identity. For example, we may aggregate your Usage Data to calculate the percentage of users accessing a specific website feature. However, if we combine or connect Aggregated Data with your personal data so that it can directly or indirectly identify you, we treat the combined data as personal data which will be used in accordance with this privacy policy.</p>
-    <p>We do not collect any <strong>Special Categories of Personal Data</strong> about you (this includes details about your race or ethnicity, religious or philosophical beliefs, sexual orientation, political opinions, trade union membership, information about your health and genetic and biometric data). Nor do we collect any information about criminal convictions and offences. </p>
-    
-<h3>3. How is your personal data collected?</h3>
-    <p>We use different methods to collect data from and about you including through:</p>
-    <ul>
-        <li><strong>Automated technologies or interactions.</strong> As you interact with our Application, we may automatically collect Technical Data about your equipment, browsing actions and patterns. We collect this personal data by using cookies, server logs and other similar technologies.</li>
-        <li><strong>Third parties or publicly available sources.</strong> We may receive personal data about you from various third parties and public sources. When we obtain information about you from third parties or publicly available sources rather than from you directly, we will notify you of any relevant information obtained, for example, the type of personal data, within a reasonable period.</li>
-    </ul>
-    
-<strong>Information collected from you about other people</strong>
-    <p>When you provide personal information to us which does not relate directly to you but is personal information of a third party (for example, details of other officers or employees where our customer is the business on whose behalf you are acting), you confirm that you are authorised to do so and shall ensure that this privacy policy is brought to the attention of such individuals at the earliest opportunity so that those individuals understand how their personal data will be used by us. We will hold and use such personal information in accordance with this privacy policy and data protection laws. </p>
-<strong>Third-party links</strong>
-    <p>Our website, products and applications may include links to third-party websites, plug-ins and applications. Clicking on those links or enabling those connections may allow third parties to collect or share data about you. We do not control these third-party websites, plug-ins and applications and we are not responsible for their privacy statements. When you leave our website, we encourage you to read the privacy notice of every website you visit. When you use third-party applications, we encourage you to read the privacy notice of every application you use.</p>
-    
-<h3>4. How we use your personal data</h3>
-    <p>We will only use your personal data when the law allows us to. Most commonly, we will use your personal data in the following circumstances:</p>
-    <ul>
-        <li>Where it is necessary for our legitimate interests (or those of a third party) and your interests and fundamental rights do not override those interests.</li>
-        <li>Where we need to comply with a legal or regulatory obligation.</li>
-    </ul>
-    <p>See below to find out more about the types of lawful basis that we will rely on to process your personal data.</p>
-    <p>We do not use your information for automated decision making. </p>
 
-<strong>Purposes for which we will use your personal data</strong>
-    <p>We have set out below, in a table format, a description of all the ways we may use your personal data, and which of the legal bases we rely on to do so. We have also identified what our legitimate interests are where appropriate.</p>
-    <p>Note that we may process your personal data for more than one lawful ground depending on the specific purpose for which we are using your data. If you need details about the specific legal ground we are relying on to process your personal data where more than one ground has been set out in the table below. </p>
+<h3>2. Location data</h3>
+
+<h4>2.1 What we collect</h4>
+<p>The app requests the <strong>precise location</strong> permission (<code>ACCESS_FINE_LOCATION</code>) and the approximate location permission (<code>ACCESS_COARSE_LOCATION</code>). While alerts are running, the app operates a foreground service that receives continuous location updates (<code>FOREGROUND_SERVICE_LOCATION</code>). A persistent notification is shown for the whole time this service is active, so you can always tell when the app is tracking your position.</p>
+<p>The app does <strong>not</strong> request background location access (<code>ACCESS_BACKGROUND_LOCATION</code>). It cannot obtain your location once you stop the alert service.</p>
+
+<h4>2.2 Why the app needs precise location</h4>
+<p>Approximate location is not accurate enough for any of the following. Each one requires knowing your lane-level position and heading:</p>
+<ul>
+    <li><strong>Distance to a speed camera.</strong> Deciding when to warn you requires the distance between your current position and a fixed camera location.</li>
+    <li><strong>Same-road determination.</strong> A camera 30 metres away on a parallel road or on the opposite carriageway must not trigger an alert. This is decided from your coordinates and direction of travel.</li>
+    <li><strong>Average speed (section) enforcement timing.</strong> Section enforcement measures your average speed between an entry point and an exit point. The app must detect that you passed each point and time the interval between them.</li>
+    <li><strong>Continuous positioning by the foreground service.</strong> Alerts must arrive before you reach the camera, which means position has to be sampled continuously while you drive, not only when the app is on screen.</li>
+</ul>
+
+<h4>2.3 Where your location data goes</h4>
+<p>Your location data is transmitted to the third parties listed in section 3. It is not sold, and we do not use it to build an advertising profile of you.</p>
+
+<h3>3. Third parties we share data with</h3>
+<p>We have taken the cautious view here: every recipient below is described as a third party we <strong>share</strong> data with, rather than a processor acting solely on our behalf.</p>
+
 <div class="table_wrap_overflow">
     <table>
         <tr>
-            <th>Purpose/Activity</th>
-            <th>Type of data</th>
-            <th>Lawful basis for processing including basis of legitimate interest</th>
+            <th>Recipient</th>
+            <th>What is sent</th>
+            <th>Purpose</th>
         </tr>
         <tr>
-            <td>To communicate with you in connection with our products and/or services, for example, responding and dealing with your enquiries and requests through our website including online forms and enquiry submissions</td>
+            <td>Google — Firebase Analytics</td>
             <td>
                 <ul>
-                    <li>(a) Identity</li>
-                    <li>(b) Contact </li>
+                    <li>Precise latitude and longitude at the start of a trip</li>
+                    <li>ZIP code and city</li>
+                    <li>Vehicle speed and heading</li>
+                    <li>Timestamps for detecting and passing a speed camera</li>
+                    <li>Event names that embed the street address of the speed camera involved</li>
                 </ul>
             </td>
-            <td>
-                <ul>
-                    <li>(a) Performance of a contract with you where you are an individual/ consumer, sole trader or a general or limited partnership</li>
-                    <li>(b) Necessary for our legitimate interests where you are acting on behalf of a company or a limited liability partnership (LLP) (to enable us to assist you and provide you with the best possible service)</li>
-                </ul>
-            </td>
-        </tr>
-
-        <tr>
-            <td>To manage our relationship which will include:
-                <ul>
-                    <li>(a) Notifying you about changes to our terms of business or privacy policy</li>
-                    <li>(b) Asking you to complete a survey following delivery of our products and/or services</li>
-                    <li>(c) Responding to any complaints raised in respect of the products and/or services provided by us</li>
-                </ul>
-            </td>
-            <td>
-                <ul>
-                    <li>(a) Identity </li>
-                    <li>(b) Contact </li>
-                    <li>(c) Transaction</li>
-                </ul>
-            </td>
-            <td>
-                <ul>
-                    <li>(a) Performance of a contract with you where we have contracted directly with you as an individual/ consumer, sole trader or a general or limited partnership</li>
-                    <li>(b) Necessary to comply with a legal or regulatory obligation</li>
-                    <li>(c) Necessary for our legitimate interests (to keep our records updated and to evaluate customer feedback for the purposes of developing and growing our business)</li>
-                </ul>
-            </td>
+            <td>Understanding whether alerts fire correctly, at the right distance and on the right road, and finding camera records in our dataset that are wrong or out of date.</td>
         </tr>
         <tr>
-            <td>To administer and protect our business and our website (including troubleshooting, data analysis, testing, system maintenance, support, reporting and hosting of data) </td>
-            <td>
-                <ul>
-                    <li>(a) Identity</li>
-                    <li>(b) Contact</li>
-                    <li>(c) Technical</li>
-                </ul>
-            </td>
-            <td>
-                <ul>
-                    <li>(a) Necessary for our legitimate interests (for running our business, provision of administration and IT services, network security, to prevent fraud and in the context of a business reorganisation or group restructuring exercise)</li>
-                    <li>(b) Necessary to comply with a legal or regulatory obligation</li>
-                </ul>
-            </td>
+            <td>Mapbox — Map Matching API</td>
+            <td>A sequence of coordinates from your recent driving track, sent to <code>matching/v5</code> to be snapped onto the road network.</td>
+            <td>Determining which road you are actually on, so alerts are not triggered by a camera on a nearby but different road.</td>
         </tr>
         <tr>
-            <td>To use data analytics to improve our website, products, services, marketing, customer relationships and experiences</td>
-            <td>
-                <ul>
-                    <li>(a) Technical </li>
-                    <li>(b) Usage </li>
-                </ul>
-            </td>
-            <td>Necessary for our legitimate interests (to define types of customers for our products and/or services, to keep our website updated and relevant, to develop our business and to inform our marketing strategy)</td>
+            <td>Google — Firebase Crashlytics</td>
+            <td>Automatic crash reports: stack trace, device model, OS version and the state of the app at the moment it crashed. We do not attach any custom keys or user identifiers to these reports.</td>
+            <td>Diagnosing and fixing crashes.</td>
         </tr>
         <tr>
-            <td>To make suggestions and recommendations to you by email about services that may be of interest to you/your business</td>
-            <td>
-                <ul>
-                    <li>(a) Identity </li>
-                    <li>(b) Contact </li>
-                    <li>(c) Transaction</li>
-                    <li>(d) Technical </li>
-                    <li>(e) Usage </li>
-                    <li>(f) Marketing and Communications Data </li>
-                </ul>
-            </td>
-            <td>
-                <ul>
-                    <li>(a) Your consent to the processing where you are an individual/consumer, sole trader or a general or limited partnership.) </li>
-                    <li>(b) Necessary for our legitimate interests (to develop our products and services and grow our business) where you are a representative of a company or an LLP which is an existing customer of ours and have not opted out of marketing messages</li>
-                </ul>
-            </td>
+            <td>Google — AdMob</td>
+            <td>Your Android Advertising ID (the app declares the <code>AD_ID</code> permission) and the data AdMob collects for serving personalised banner ads.</td>
+            <td>Displaying the banner advertising that funds the app.</td>
         </tr>
     </table>
 </div>
-    <p>We have set out below further information on the meaning of each of the legal bases for processing set out in the third column of the table above:</p>
-    <p><strong>Legitimate Interest</strong> means the interest of our business in conducting and managing our business to enable us to provide the best service and the best and most secure experience. We make sure we consider and balance any potential impact on you (both positive and negative) and your rights before we process your personal data for our legitimate interests. We do not use your personal data for activities where our interests are overridden by the impact on you (unless we have your consent or are otherwise required or permitted to by law). You can obtain further information about how we assess our legitimate interests against any potential impact on you in respect of specific activities by contacting us at <a href="mailto:lets.chitou@gmail.com">lets.chitou@gmail.com</a>.</p>
-    <p><strong>Performance of Contract</strong> means processing your data where it is necessary for the performance of a contract to which you are a party or to take steps at your request before entering into such a contract.</p>
-    <p><strong>Comply with a legal or regulatory obligation</strong> means processing your personal data where it is necessary for compliance with a legal or regulatory obligation that we are subject to.</p>
-    <p><strong>Consent</strong> means processing your personal data where you have provided a freely given, specific, informed and unambiguous indication of your agreement to us processing your personal data. </p>
-    <strong>Marketing</strong>
-    <p>We strive to provide you with choices regarding certain personal data uses, particularly around marketing. You will only receive marketing communications from us if we have a lawful basis for sending such marketing, details of which can be found in the table above.</p>
-    <strong>Opting out</strong>
-    <p>You can ask us to stop sending you marketing messages at any time by following the opt-out links on any marketing message sent to you or by contacting us at any time at <a href="mailto:lets.chitou@gmail.com">lets.chitou@gmail.com</a>. </p>
-    <strong>Cookies</strong>
-    <p>You can set your browser to refuse all or some browser cookies, or to alert you when websites set or access cookies. If you disable or refuse cookies, please note that some parts of our website may become inaccessible or not function properly.</p>
-    <strong>Change of purpose </strong>
-    <p>We will only use your personal data for the purposes for which we collected it, unless we reasonably consider that we need to use it for another reason and that reason is compatible with the original purpose. If you wish to get an explanation as to how the processing for the new purpose is compatible with the original purpose, please contact us at <a href="mailto:lets.chitou@gmail.com">lets.chitou@gmail.com</a>. </p>
-    <p>If we need to use your personal data for an unrelated purpose, we will notify you and we will explain the legal basis which allows us to do so.</p>
-    <p>Please note that we may process your personal data without your knowledge or consent, in compliance with the above rules, where this is required or permitted by law.</p>
-    
-<h3>5. Disclosures of your personal data</h3>
-    <p>We may have to share your personal data with selected people or organisations for the purposes set out in the table in paragraph 4 above. This will include, but is not limited to, sharing personal data with:</p>
+
+<p><strong>A note on Mapbox.</strong> Mapbox's own terms state that for end-user data received through its APIs and SDKs it acts as an independent data controller, and that anonymised location data is used to improve Mapbox's own mapping products. Your driving track sent for road matching is therefore genuinely shared with a third party for that party's own purposes, not merely processed on our instructions. Their policy is at <a href="https://www.mapbox.com/legal/privacy">mapbox.com/legal/privacy</a>.</p>
+
+<p><strong>Road condition data.</strong> The app downloads live traffic information from the Taiwan Police Broadcasting Service open data service (<code>rtr.pbs.gov.tw</code>). This is a download only — no data about you is uploaded to it.</p>
+
+<h3>4. Advertising ID and personalised ads</h3>
+<p>The app shows banner advertising through Google AdMob and requests personalised ads. This uses your device's Android Advertising ID, which is an identifier assigned by the operating system, not by us.</p>
+<p>You can control this yourself, without uninstalling the app. On your Android device, open <strong>Settings → Google → All services → Ads</strong>, where you can delete your advertising ID or opt out of personalised advertising. Once you do, AdMob will serve non-personalised ads instead.</p>
+<p>Google's own description of how it uses this data is at <a href="https://policies.google.com/technologies/partner-sites">policies.google.com/technologies/partner-sites</a>.</p>
+
+<h3>5. What we do not collect</h3>
+<div class="highlight_box">
     <ul>
-        
-    <li>	<p>Third parties to whom we may choose to sell, transfer, or merge parts of our business or our assets. Alternatively, we may seek to acquire other businesses or merge with them. If a change happens to our business, then the new owners may use your personal data in the same way as set out in this privacy policy. We may also disclose your personal information to third parties if we are under a duty to disclose or share your personal data in order to comply with any legal or regulatory obligation, or in order to enforce or apply any terms of our arrangement with you or the business on whose behalf you are acting. </p><p>We require all third parties to respect the security of your personal data and to treat it in accordance with the law. We do not allow our third-party service providers to use your personal data for their own purposes and only permit them to process your personal data for specified purposes and in accordance with our instructions.
-    </p></li>
+        <li><strong>No accounts and no sign-in.</strong> The app has no registration, no login screen, and no password. We never ask for, receive or store login credentials of any kind.</li>
+        <li><strong>No name, phone number, email address or postal address.</strong></li>
+        <li><strong>No contacts, no photos, no files.</strong> The app never requests access to your contact list, photo library, camera, microphone or storage.</li>
+        <li><strong>No special category data.</strong> We do not collect information about your race or ethnicity, religious or philosophical beliefs, political opinions, trade union membership, sexual orientation, health, genetic or biometric data, or criminal convictions.</li>
+        <li><strong>No payment or financial data.</strong> The app takes no payments.</li>
+        <li><strong>No background location.</strong> The app cannot access your location once you stop the alert service.</li>
+        <li><strong>We do not sell your personal data</strong> to anyone.</li>
     </ul>
-    
-<h3>6. Data security</h3>
-    <p>We have put in place appropriate security measures to prevent your personal data from being accidentally lost, used or accessed in an unauthorised way, altered or disclosed. In addition, we limit access to your personal data to those employees, agents, contractors and other third parties who have a business need to know. They will only process your personal data on our instructions and they are subject to a duty of confidentiality. Unfortunately, the transmission of information via the internet is not completely secure. Although we will do our best to protect your personal data, we cannot guarantee the security of your data transmitted to our website; any transmission is at your own risk. Once we have received your information, we will use strict procedures and security features to try to prevent unauthorised access. </p>
-    <p>Where we have given you (or where you have chosen) a password which enables you to access certain parts of our website, you are responsible for keeping this password confidential. We ask you not to share a password with anyone. </p>
-    <p>We have put in place procedures to deal with any suspected personal data breach and will notify you and any applicable regulator of a breach where we are legally required to do so.</p>
-    
-<h3>7. Data retention</h3>
-    <p>We will only retain your personal data for as long as necessary to fulfil the purposes we collected it for, including for the purposes of satisfying any legal, accounting, or reporting requirements. </p>
-    <p>To determine the appropriate retention period for personal data, we consider the amount, nature, and sensitivity of the personal data, the potential risk of harm from unauthorised use or disclosure of your personal data, the purposes for which we process your personal data and whether we can achieve those purposes through other means, and the applicable legal requirements.</p>
-    <p>Details of retention periods for different aspects of your personal data are available in our retention policy, which is available upon request by contacting us at <a href="mailto:lets.chitou@gmail.com">lets.chitou@gmail.com</a>. </p>
-    <p>In some circumstances you can ask us to delete your data: see ‘Request erasure’ below for further information.</p>
-    <p>Furthermore, in some circumstances we may anonymise your personal data (so that it can no longer be associated with you) for research or statistical purposes in which case we may use this information indefinitely without further notice to you. </p>
-    
-<h3>8. Your legal rights</h3>
-    <p>Under certain circumstances, you have rights under data protection laws in relation to your personal data. You have the right to:</p>
-    <p><strong>Request access</strong> to your personal data (commonly known as a "data subject access request"). This enables you to receive a copy of the personal data we hold about you and to check that we are lawfully processing it.</p>
-    <p><strong>Request correction</strong> of the personal data that we hold about you. This enables you to have any incomplete or inaccurate data we hold about you corrected, though we may need to verify the accuracy of the new data you provide to us.</p>
-    <p><strong>Request erasure</strong> of your personal data. This enables you to ask us to delete or remove personal data where there is no good reason for us continuing to process it. You also have the right to ask us to delete or remove your personal data where you have successfully exercised your right to object to processing (see below), where we may have processed your information unlawfully or where we are required to erase your personal data to comply with local law. Note, however, that we may not always be able to comply with your request of erasure for specific legal reasons which will be notified to you, if applicable, at the time of your request. </p>
-    <p><strong>Object to processing</strong> of your personal data where we are relying on a legitimate interest (or those of a third party) and there is something about your particular situation which makes you want to object to processing on this ground as you feel it impacts on your fundamental rights and freedoms. In some cases, we may demonstrate that we have compelling legitimate grounds to process your information which override your rights and freedoms.</p>
-    <p><strong>Request restriction</strong> of processing of your personal data. This enables you to ask us to suspend the processing of your personal data in the following scenarios: (a) if you want us to establish the data's accuracy; (b) where our use of the data is unlawful but you do not want us to erase it; (c) where you need us to hold the data even if we no longer require it as you need it to establish, exercise or defend legal claims; or (d) you have objected to our use of your data but we need to verify whether we have overriding legitimate grounds to use it. </p>
-    <p><strong>Request the transfer</strong> of your personal data to you or to a third party. We will provide to you, or a third party you have chosen, your personal data in a structured, commonly used, machine-readable format. Note that this right only applies to automated information which you initially provided consent for us to use or where we used the information to perform a contract with you. </p>
-    <p><strong>Withdraw consent at any time</strong> where we are relying on consent to process your personal data. However, this will not affect the lawfulness of any processing carried out before you withdraw your consent. If you withdraw your consent, we may not be able to provide certain services to you. We will advise you if this is the case at the time you withdraw your consent.</p>
-    <p>If you wish to exercise any of the rights set out above, please contact us at <a href="mailto:lets.chitou@gmail.com">lets.chitou@gmail.com</a>. </p>
-    <strong>No fee usually required</strong>
-    <p>You will not have to pay a fee to access your personal data (or to exercise any of the other rights). However, we may charge a reasonable fee if your request is clearly unfounded, repetitive or excessive. Alternatively, we may refuse to comply with your request in these circumstances.</p>
-    <strong>What we may need from you</strong>
-    <p>We may need to request specific information from you to help us confirm your identity and ensure your right to access your personal data (or to exercise any of your other rights). This is a security measure to ensure that personal data is not disclosed to any person who has no right to receive it. We may also contact you to ask you for further information in relation to your request to speed up our response.</p>
-    <strong>Time limit to respond</strong>
-    <p>We try to respond to all legitimate requests within one month. Occasionally it may take us longer than a month if your request is particularly complex or you have made a number of requests. In this case, we will notify you and keep you updated. </p>
-    
-    </body>
+</div>
+
+<h3>6. Permissions the app declares</h3>
+<div class="table_wrap_overflow">
+    <table>
+        <tr>
+            <th>Permission</th>
+            <th>Why it is needed</th>
+        </tr>
+        <tr>
+            <td><code>ACCESS_FINE_LOCATION</code><br><code>ACCESS_COARSE_LOCATION</code></td>
+            <td>Determining your distance and heading relative to a speed camera. See section 2.2.</td>
+        </tr>
+        <tr>
+            <td><code>FOREGROUND_SERVICE_LOCATION</code></td>
+            <td>Keeping alerts running while you drive with the screen off or another app in front. A persistent notification is shown throughout.</td>
+        </tr>
+        <tr>
+            <td><code>INTERNET</code></td>
+            <td>Downloading road condition data and the speed camera dataset, and communicating with the third parties in section 3.</td>
+        </tr>
+        <tr>
+            <td><code>POST_NOTIFICATIONS</code></td>
+            <td>Showing the foreground service notification and alert notifications.</td>
+        </tr>
+        <tr>
+            <td><code>SYSTEM_ALERT_WINDOW</code></td>
+            <td>Displaying the floating alert overlay above other apps while you are driving.</td>
+        </tr>
+        <tr>
+            <td><code>AD_ID</code></td>
+            <td>Serving advertising through Google AdMob. See section 4.</td>
+        </tr>
+    </table>
+</div>
+
+<h3>7. How long data is kept</h3>
+<p>We do not run our own servers and hold no database of users. Retention is therefore governed by the third parties above:</p>
+<ul>
+    <li><strong>Firebase Analytics.</strong> User-level event data is deleted automatically by Google according to the retention period configured for the project; aggregated statistics derived from it may be kept indefinitely, as they no longer identify anyone.</li>
+    <li><strong>Firebase Crashlytics.</strong> Crash reports are retained according to Google's Crashlytics retention policy and then deleted.</li>
+    <li><strong>Mapbox.</strong> Retention of coordinates sent to the Map Matching API is governed by Mapbox's own privacy policy.</li>
+    <li><strong>AdMob.</strong> Retention of advertising data is governed by Google's advertising policies.</li>
+    <li><strong>On your device.</strong> Settings and downloaded data are stored locally and are removed when you uninstall the app.</li>
+</ul>
+
+<h3>8. Your rights</h3>
+<p>Depending on where you live, you may have the right to request access to the personal data held about you, to have it corrected or erased, to object to or restrict its processing, to receive it in a portable form, and to withdraw consent.</p>
+<p>Because the app has no accounts, we hold nothing that lets us link data back to you as an individual on our own. In practice this means:</p>
+<ul>
+    <li>You can stop all location collection immediately by stopping the alert service or revoking the location permission in Android settings.</li>
+    <li>You can reset or delete your advertising identifier at any time, as described in section 4.</li>
+    <li>Uninstalling the app removes everything stored on the device.</li>
+    <li>For requests concerning data already held by Google or Mapbox, contact us at the address below and we will pass the request on and assist where we are able to.</li>
+</ul>
+<p>To exercise any of these rights, email <a href="mailto:lets.chitou@gmail.com">lets.chitou@gmail.com</a>. If you are in the EU or UK and are not satisfied with our response, you may complain to your local data protection authority. In Taiwan, you may contact the competent authority under the Personal Data Protection Act.</p>
+
+<h3>9. Children</h3>
+<p>The app is designed for drivers and is not directed at children. We do not knowingly collect personal data from children. If you believe a child has provided us with data, contact us and we will act on it.</p>
+
+<h3>10. Data security</h3>
+<p>All communication between the app and the services listed above uses encrypted HTTPS connections. No transmission over the internet can be guaranteed to be completely secure, but we use the standard protections offered by the Android platform and by the services we rely on.</p>
+
+<h3>11. Changes to this policy</h3>
+<p>We may update this policy. The current version is always published at this address, and the app opens this page directly, so you will see the latest version. The date at the top of the page shows when it last changed. Material changes affecting what we collect or who we share it with will be announced in the app.</p>
+
+<h3>12. Contact</h3>
+<article class="privacy_contact_details">
+    <h4>Contact details</h4>
+    <ul>
+        <li>Email address: <strong><a href="mailto:lets.chitou@gmail.com">lets.chitou@gmail.com</a></strong></li>
+    </ul>
+</article>
+
+</section>
+
+<section id="zh_policy" lang="zh-Hant">
+
+<h2>隱私權政策</h2>
+<p class="effective_date">最後更新日期：2026 年 9 月 1 日</p>
+
+<p>本 App 是提供給台灣駕駛人使用的測速照相與路況警示工具。要做到這件事，就必須知道你在哪裡。因此本政策會直白地說明：我們收集哪些位置資料、為什麼需要、會傳給誰，以及我們刻意不收集哪些東西。</p>
+
+<h3>1. 我們是誰</h3>
+<p>本 App 由個人開發者開發及維運，聯絡方式如下。我們是本政策所述個人資料的負責方。</p>
+
+<article class="privacy_contact_details">
+    <h4>聯絡方式</h4>
+    <ul>
+        <li>電子郵件：<strong>lets.chitou@gmail.com</strong></li>
+    </ul>
+</article>
+
+<h3>2. 位置資料</h3>
+
+<h4>2.1 我們收集什麼</h4>
+<p>本 App 會要求<strong>精確位置</strong>權限（<code>ACCESS_FINE_LOCATION</code>）與概略位置權限（<code>ACCESS_COARSE_LOCATION</code>）。警示功能啟動期間，App 會執行一個前景服務持續接收位置更新（<code>FOREGROUND_SERVICE_LOCATION</code>）。該服務運作的全程都會顯示一則常駐通知，讓你隨時知道 App 正在定位。</p>
+<p>本 App <strong>不會</strong>要求背景位置權限（<code>ACCESS_BACKGROUND_LOCATION</code>）。只要你停止警示服務，App 就無法再取得你的位置。</p>
+
+<h4>2.2 為什麼需要精確位置</h4>
+<p>以下每一項都需要知道你精確到車道層級的位置與行進方向，概略位置的精度不足以完成：</p>
+<ul>
+    <li><strong>測速點距離判定。</strong>要決定什麼時候提醒你，必須計算你目前位置與固定測速點之間的距離。</li>
+    <li><strong>同路判定。</strong>距離 30 公尺但位於平行道路或對向車道的測速點不該觸發警示。這要靠你的座標與行進方向來判斷。</li>
+    <li><strong>區間測速計時。</strong>區間測速是計算你在起點與終點之間的平均速度，App 必須偵測你通過每一個點，並計算兩點之間的時間差。</li>
+    <li><strong>前景服務持續定位。</strong>警示必須在你抵達測速點之前發出，因此行車過程中必須持續取樣位置，而不是只在你打開 App 畫面時才取樣。</li>
+</ul>
+
+<h4>2.3 你的位置資料會流到哪裡</h4>
+<p>你的位置資料會傳輸給第 3 節列出的第三方。我們不販售這些資料，也不會用它為你建立廣告輪廓。</p>
+
+<h3>3. 我們分享資料的第三方</h3>
+<p>此處我們採取保守認定：以下每一個接收方，都以「我們<strong>分享</strong>資料的第三方」而非「僅代表我們處理資料的服務供應商」來揭露。</p>
+
+<div class="table_wrap_overflow">
+    <table>
+        <tr>
+            <th>接收方</th>
+            <th>傳送內容</th>
+            <th>目的</th>
+        </tr>
+        <tr>
+            <td>Google — Firebase Analytics</td>
+            <td>
+                <ul>
+                    <li>行程起點的精確經緯度</li>
+                    <li>郵遞區號與縣市</li>
+                    <li>車速與行進方位</li>
+                    <li>偵測到測速點、以及通過測速點的時間戳記</li>
+                    <li>事件名稱本身內嵌該測速點的路口地址</li>
+                </ul>
+            </td>
+            <td>了解警示是否在正確的距離、正確的道路上正確觸發，並找出資料集中錯誤或過時的測速點紀錄。</td>
+        </tr>
+        <tr>
+            <td>Mapbox — Map Matching API</td>
+            <td>你近期行車軌跡的一串座標，送往 <code>matching/v5</code> 端點以貼合到道路網。</td>
+            <td>判斷你實際行駛在哪一條路上，避免鄰近但不同道路上的測速點誤觸發警示。</td>
+        </tr>
+        <tr>
+            <td>Google — Firebase Crashlytics</td>
+            <td>自動當機報告：堆疊追蹤、裝置型號、作業系統版本，以及當機當下的 App 狀態。我們沒有在這些報告中附加任何自訂欄位或使用者識別碼。</td>
+            <td>診斷並修復當機問題。</td>
+        </tr>
+        <tr>
+            <td>Google — AdMob</td>
+            <td>你的 Android 廣告 ID（App 已宣告 <code>AD_ID</code> 權限），以及 AdMob 為投放個人化橫幅廣告所收集的資料。</td>
+            <td>顯示支撐本 App 營運的橫幅廣告。</td>
+        </tr>
+    </table>
+</div>
+
+<p><strong>關於 Mapbox 的說明。</strong>依 Mapbox 自身條款，對於透過其 API 與 SDK 收到的終端使用者資料，Mapbox 以獨立資料控制者（independent data controller）的身分處理，並會將匿名化後的位置資料用於改善 Mapbox 自家的地圖產品。因此，你送去做道路匹配的行車軌跡，確實屬於「分享給第三方供其自身目的使用」，而不只是依我們的指示代為處理。其政策請見 <a href="https://www.mapbox.com/legal/privacy">mapbox.com/legal/privacy</a>。</p>
+
+<p><strong>路況資料。</strong>本 App 會從警察廣播電台開放資料服務（<code>rtr.pbs.gov.tw</code>）下載即時路況。這是單向下載，<strong>不會</strong>上傳任何與你有關的資料。</p>
+
+<h3>4. 廣告 ID 與個人化廣告</h3>
+<p>本 App 透過 Google AdMob 顯示橫幅廣告，並請求投放個人化廣告。這會使用你裝置上的 Android 廣告 ID——那是作業系統指派的識別碼，不是由我們產生的。</p>
+<p>你不需要移除 App 就能自行控制這件事。在 Android 裝置上開啟<strong>「設定 → Google → 所有服務 → 廣告」</strong>，即可刪除廣告 ID 或選擇退出個人化廣告。退出後，AdMob 會改為投放非個人化廣告。</p>
+<p>Google 對這類資料用途的說明請見 <a href="https://policies.google.com/technologies/partner-sites">policies.google.com/technologies/partner-sites</a>。</p>
+
+<h3>5. 我們不收集什麼</h3>
+<div class="highlight_box">
+    <ul>
+        <li><strong>沒有帳號、沒有登入。</strong>本 App 沒有註冊流程、沒有登入畫面、沒有密碼。我們從未要求、接收或儲存任何形式的登入憑證。</li>
+        <li><strong>不收集姓名、電話、電子郵件或通訊地址。</strong></li>
+        <li><strong>不存取通訊錄、相簿或檔案。</strong>本 App 從未要求存取你的聯絡人清單、相片庫、相機、麥克風或儲存空間。</li>
+        <li><strong>不收集特種個人資料。</strong>包括種族或民族、宗教或哲學信仰、政治立場、工會身分、性傾向、健康狀況、基因與生物特徵資料，以及犯罪前科。</li>
+        <li><strong>不收集付款或財務資料。</strong>本 App 不進行任何收費。</li>
+        <li><strong>沒有背景定位。</strong>只要你停止警示服務，App 就無法取得你的位置。</li>
+        <li><strong>我們不販售你的個人資料</strong>給任何人。</li>
+    </ul>
+</div>
+
+<h3>6. App 宣告的權限</h3>
+<div class="table_wrap_overflow">
+    <table>
+        <tr>
+            <th>權限</th>
+            <th>為什麼需要</th>
+        </tr>
+        <tr>
+            <td><code>ACCESS_FINE_LOCATION</code><br><code>ACCESS_COARSE_LOCATION</code></td>
+            <td>判斷你與測速點之間的距離與相對方向。詳見 2.2 節。</td>
+        </tr>
+        <tr>
+            <td><code>FOREGROUND_SERVICE_LOCATION</code></td>
+            <td>在你關閉螢幕或切換到其他 App 時，仍維持警示運作。運作全程顯示常駐通知。</td>
+        </tr>
+        <tr>
+            <td><code>INTERNET</code></td>
+            <td>下載路況資料與測速點資料集，以及與第 3 節所列第三方通訊。</td>
+        </tr>
+        <tr>
+            <td><code>POST_NOTIFICATIONS</code></td>
+            <td>顯示前景服務通知與警示通知。</td>
+        </tr>
+        <tr>
+            <td><code>SYSTEM_ALERT_WINDOW</code></td>
+            <td>行車過程中，在其他 App 之上顯示浮動警示視窗。</td>
+        </tr>
+        <tr>
+            <td><code>AD_ID</code></td>
+            <td>透過 Google AdMob 投放廣告。詳見第 4 節。</td>
+        </tr>
+    </table>
+</div>
+
+<h3>7. 保留期間</h3>
+<p>我們沒有自建伺服器，也沒有任何使用者資料庫。因此保留期間取決於上述第三方：</p>
+<ul>
+    <li><strong>Firebase Analytics。</strong>使用者層級的事件資料，由 Google 依專案設定的保留期限自動刪除；由其衍生的彙總統計資料因已無法識別特定個人，可能無限期保留。</li>
+    <li><strong>Firebase Crashlytics。</strong>當機報告依 Google Crashlytics 的保留政策留存後刪除。</li>
+    <li><strong>Mapbox。</strong>送往 Map Matching API 的座標，其保留期間依 Mapbox 自身隱私權政策辦理。</li>
+    <li><strong>AdMob。</strong>廣告相關資料的保留期間依 Google 廣告政策辦理。</li>
+    <li><strong>你的裝置上。</strong>設定與已下載的資料儲存在本機，移除 App 時一併刪除。</li>
+</ul>
+
+<h3>8. 你的權利</h3>
+<p>依你所在地區的法律，你可能有權要求查閱我們持有的個人資料、要求更正或刪除、反對或限制處理、要求以可攜格式取得資料，以及撤回同意。</p>
+<p>由於本 App 沒有帳號機制，我們手上沒有任何能把資料連回到你個人身分的東西。實務上這代表：</p>
+<ul>
+    <li>停止警示服務，或在 Android 設定中撤銷位置權限，即可立刻停止所有位置收集。</li>
+    <li>你可以隨時重設或刪除廣告識別碼，做法見第 4 節。</li>
+    <li>移除 App 會清除所有儲存在裝置上的內容。</li>
+    <li>若你的請求涉及 Google 或 Mapbox 已持有的資料，請透過下方信箱聯絡我們，我們會協助轉達並在能力範圍內提供協助。</li>
+</ul>
+<p>要行使上述權利，請來信 <a href="mailto:lets.chitou@gmail.com">lets.chitou@gmail.com</a>。若你在台灣，亦可依《個人資料保護法》向主管機關提出申訴；若你在歐盟或英國，且不滿意我們的回覆，可向當地資料保護主管機關申訴。</p>
+
+<h3>9. 兒童</h3>
+<p>本 App 為駕駛人設計，並非以兒童為對象。我們不會在知情的情況下收集兒童的個人資料。若你認為有兒童向我們提供了資料，請與我們聯絡，我們會處理。</p>
+
+<h3>10. 資料安全</h3>
+<p>本 App 與上述所有服務之間的通訊皆使用加密的 HTTPS 連線。網際網路上的傳輸無法保證絕對安全，但我們採用 Android 平台以及所倚賴服務所提供的標準防護措施。</p>
+
+<h3>11. 政策變更</h3>
+<p>我們可能會更新本政策。最新版本一律發布在此網址，而 App 是直接開啟本頁面，因此你看到的一定是最新版。頁面頂端的日期即為最後修改日。若變更涉及我們收集什麼、或分享給誰，會在 App 內另行公告。</p>
+
+<h3>12. 聯絡我們</h3>
+<article class="privacy_contact_details">
+    <h4>聯絡方式</h4>
+    <ul>
+        <li>電子郵件：<strong><a href="mailto:lets.chitou@gmail.com">lets.chitou@gmail.com</a></strong></li>
+    </ul>
+</article>
+
+</section>
+
+</body>
 </html>
